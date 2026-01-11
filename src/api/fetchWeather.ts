@@ -1,11 +1,11 @@
+import type {WeatherForecast} from "@/types/WeatherForecast.ts";
 
 const API_KEY = import.meta.env.VITE_WEATHER_API_KEY;
-const baseURL = "https://api.openweathermap.org/data/2.5/weather";
+const baseURL = "https://api.openweathermap.org/data/3.0/onecall";
 const baseParams = {
     units: "metric",
     appid: API_KEY,
 }
-
 
 function buildUrl(params: object): string {
     const urlObj = new URL(baseURL);
@@ -20,23 +20,10 @@ function buildUrl(params: object): string {
     return urlObj.toString();
 }
 
-async function fetchWeather(city?: string, coord?: {lon: number, lat: number} ): Promise<void> {
-
-    let location;
-    if (city) {
-        location = {
-            q: city,
-        }
-    }
-    if (coord) {
-        location = {
-            ...coord
-        }
-    }
-
+async function fetchWeather(coord: {lon: number, lat: number}): Promise<WeatherForecast> {
     const params = {
         ...baseParams,
-        ...location,
+        ...coord
     }
 
     const finalUrl = buildUrl(params);

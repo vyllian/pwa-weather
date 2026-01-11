@@ -1,18 +1,7 @@
 import {createApi} from "unsplash-js";
+import type {Photo} from "@/types/Photo.ts";
 
 const ACCESS_KEY = import.meta.env.VITE_UNSPLASH_ACCESS_KEY;
-
-export type Photo = {
-    id: string;
-    width: number;
-    height: number;
-    urls: { full: string; raw: string; regular: string; small: string; thumb: string; };
-    color: string | null;
-    user: {
-        username: string;
-        name: string;
-    };
-};
 
 const api = createApi({
     accessKey: ACCESS_KEY,
