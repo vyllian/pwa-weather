@@ -1,10 +1,9 @@
 import {createApi} from "unsplash-js";
-import type {Photo} from "@/types/Photo.ts";
-
-const ACCESS_KEY = import.meta.env.VITE_UNSPLASH_ACCESS_KEY;
+import type {Photo} from "@/utils/types/Photo.ts";
+import {UNSPLASH_API_KEY} from "@/utils/storage/constants.ts";
 
 const api = createApi({
-    accessKey: ACCESS_KEY,
+    accessKey: UNSPLASH_API_KEY,
 });
 
 async function fetchImage(query: string): Promise<Photo> {
