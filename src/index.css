@@ -31,6 +31,11 @@
     --bg-to: #bda0f6;
 }
 
+@utility bg-white-blured {
+    backdrop-filter: blur(5px);
+    background-color: rgba(256, 256, 256, .25);
+}
+
 @layer base {
     body {
         color: var(--color-main);
@@ -41,8 +46,7 @@
 
 @layer components {
     .btn-primary {
-        backdrop-filter: blur(5px);
-        background-color: rgba(256, 256, 256, .25);
+        @apply bg-white-blured;
     }
     .btn-primary:hover {
         background-color: rgba(256, 256, 256, .05);

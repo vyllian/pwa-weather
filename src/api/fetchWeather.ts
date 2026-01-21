@@ -1,6 +1,6 @@
-import type {WeatherForecast} from "@/utils/types/WeatherForecast.ts";
-import {WEATHER_API_KEY} from "@/utils/storage/constants.ts";
 import {handleRequest} from "@/api/http.ts";
+import {WEATHER_API_KEY} from "@/core/storage/constants.ts";
+import type {WeatherForecast} from "@/core/types/WeatherForecast.ts";
 
 const API_KEY = WEATHER_API_KEY;
 const URL = "https://api.openweathermap.org/data/3.0/onecall";

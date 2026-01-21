@@ -8,4 +8,5 @@ export type Photo = {
         username: string;
         name: string;
     };
+    query: string;
 };

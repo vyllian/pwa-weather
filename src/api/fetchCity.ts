@@ -1,6 +1,6 @@
-import {WEATHER_API_KEY} from "@/utils/storage/constants.ts";
 import {handleRequest} from "@/api/http.ts";
-import type {Location} from "@/utils/types/location.ts";
+import {WEATHER_API_KEY} from "@/core/storage/constants.ts";
+import type {Location} from "@/core/types/location.ts";
 
 const API_KEY = WEATHER_API_KEY;
 const URL = "http://api.openweathermap.org/geo/1.0/reverse";

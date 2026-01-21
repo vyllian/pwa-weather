@@ -1,5 +1,5 @@
 import Button from "@/components/atoms/Button.tsx";
-import type {Location} from "@/utils/types/location.ts";
+import type {Location} from "@/core/types/location.ts";
 
 function Header(
     {
