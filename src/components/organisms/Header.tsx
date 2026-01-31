@@ -1,5 +1,5 @@
 import Button from "@/components/atoms/Button.tsx";
-import type {Location} from "@/core/types/location.ts";
+import type {Location} from "@/core/types/Location.ts";
 
 function Header(
     {
@@ -21,9 +21,8 @@ function Header(
 
     return (
         <header
-            className="row-start-1 row-end-3 col-start-1 col-end-13 gap-y-0 flex justify-between items-center"
+            className="w-full h-full gap-y-0 flex justify-between items-center"
         >
-            {/*TODO: add funny animation*/}
             <h1
                 className="text-3xl font-bold italic"
             >
