@@ -34,14 +34,16 @@ function TemperaturePlot(
         setHourTemp(getTemperatureTillMidnight(forecast))
     }, [forecast]);
 
-    const margin = {top: 0, right: 30, bottom: 0, left: 30};
+    const margin = {top: 0, right: 30, bottom: 40, left: 30};
     const innerWidth = size.width - margin.left - margin.right;
     const innerHeight = size.height - margin.top - margin.bottom;
 
     const xScale = d3.scaleLinear().domain([0, hourTemp.length - 1]).range([0, innerWidth]);
     const yScale = d3.scaleLinear()
-        .domain([d3.min(forecast, d => d.temp)! - 2, d3.max(hourTemp, d => d.temp)! + 2])
-        .range([innerHeight, 0]);
+        .domain([
+            (d3.min(hourTemp, d => d.temp) ?? 0) - 2,
+            (d3.max(hourTemp, d => d.temp) ?? 0) + 2
+        ]).range([innerHeight, 0]);
 
     const pathData = useMemo(() => {
         const lineGenerator = d3.line<{ hour: number, temp: number }>()
@@ -52,15 +54,36 @@ function TemperaturePlot(
         return lineGenerator(hourTemp) || '';
     }, [hourTemp, xScale, yScale]);
 
+    useEffect(() => {
+        function msUntilNextHour() {
+            const now = new Date();
+            return (
+                (60 - now.getMinutes()) * 60 * 1000 -
+                now.getSeconds() * 1000 -
+                now.getMilliseconds()
+            );
+        }
+
+        const timeout = setTimeout(() => {
+            setHourTemp(getTemperatureTillMidnight(forecast));
+            const interval = setInterval(() => {
+                setHourTemp(getTemperatureTillMidnight(forecast));
+            }, 60 * 60 * 1000);
+            return () => clearInterval(interval);
+        }, msUntilNextHour());
+
+        return () => clearTimeout(timeout);
+    }, [forecast]);
+
     return (
         <div
             ref={containerRef}
             className="w-full h-full"
         >
             <svg
-                width={size.width}
-                height={size.height}
-                viewBox={`0 0 ${size.width} ${size.height}`}
+                width="100%"
+                height="100%"
+                // viewBox={`0 0 ${size.width} ${size.height}`}
             >
                 <g transform={`translate(${margin.left}, ${margin.top})`}>
                     <motion.path
@@ -85,12 +108,12 @@ function TemperaturePlot(
                             </text>
                             <line
                                 y1={yScale(d.temp)}
-                                y2={innerHeight - 20}
+                                y2={innerHeight}
                                 stroke="white"
                                 strokeDasharray="4 4"
                                 opacity="0.5"
                             />
-                            <foreignObject x="-20" y={innerHeight - 20} width="40" height="80">
+                            <foreignObject x="-20" y={innerHeight} width="40" height="20">
                                 <div
                                     className="flex flex-col items-center text-xs text-white text-center leading-tight"
                                 >

@@ -3,16 +3,27 @@ import {WEATHER_API_KEY} from "@/core/storage/constants.ts";
 import type {Location} from "@/core/types/Location.ts";
 
 const API_KEY = WEATHER_API_KEY;
-const URL = "http://api.openweathermap.org/geo/1.0/reverse";
+const URL = "http://api.openweathermap.org/geo/1.0";
 
-async function fetchCity(coord: {lon: number, lat: number}): Promise<Location>  {
-    const params = {
+type ReverseGeocode = {
+    mode: "reverse";
+    lat: number;
+    lon: number;
+};
+
+type DirectGeocode = {
+    mode: "direct";
+    q: string;
+};
+
+async function fetchCity(options: ReverseGeocode | DirectGeocode): Promise<Location[]>  {
+    const {mode, ...params} = options;
+
+    return await handleRequest(`${URL}/${mode}`, {
         appid: API_KEY,
-        limit: 1,
-        ...coord
-    }
-    const cities = await handleRequest(URL, params);
-    return cities[0];
+        limit: 5,
+        ...params
+    });
 }
 
 export default fetchCity;

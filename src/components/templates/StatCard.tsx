@@ -18,11 +18,13 @@ function StatCard(
             <div
                 className="flex items-center justify-start gap-2"
             >
-                <img
-                    src={icon}
-                    alt={title}
-                    className="w-6 object-contain"
-                />
+                {icon && (
+                    <img
+                        src={icon}
+                        alt={title}
+                        className="w-6 object-contain"
+                    />
+                )}
                 <p
                     className="text-xl"
                 >
