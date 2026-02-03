@@ -2,28 +2,28 @@ import StatCard from "@/components/templates/StatCard.tsx";
 import {useEffect, useState} from "react";
 import type {CurrentWeather} from "@/core/types/WeatherForecast.ts";
 import fetchWeather from "@/api/fetchWeather.ts";
-import fetchCity from "@/api/fetchCity.ts";
+import type {Location} from "@/core/types/Location.ts";
 
 function History(
     {
-        cities
+        cities,
+        setLocation,
     }: {
-        cities: { lon: number, lat: number }[];
+        cities: Location[],
+        setLocation: (location: Location) => void,
     }
 ) {
-    const [history, setHistory] = useState<{ city: string, forecast: CurrentWeather }[]>([]);
+    const [history, setHistory] = useState<{ city: Location, forecast: CurrentWeather }[]>([]);
 
     useEffect(() => {
-        async function getForecast(cities: { lon: number, lat: number }[]) {
+        async function getForecast(cities: Location[]) {
+            if(cities.length === 0) return;
             const citiesData = await Promise.all(
-                cities.map(async coord => {
-                    const [forecast, city] = await Promise.all([
-                        fetchWeather(coord),
-                        fetchCity(coord)
-                    ]);
+                cities.map(async city => {
+                    const forecast = await fetchWeather({lat:city.lat, lon:city.lon});
 
                     return {
-                        city: city.name,
+                        city: city,
                         forecast: forecast.current
                     };
                 })
@@ -37,28 +37,48 @@ function History(
 
     return (
         <div
-            className="w-full h-full"
+            className="w-full h-full flex flex-col gap-2 justify-start items-end"
         >
-            <p>
-                Recently searched
+            <p
+                className={`self-center text-xl opacity-${history.length===0? "80" : "90"}`}
+            >
+                Recently searched:
             </p>
             <div
-                className="w-full h-full overflow-y-scroll"
+                className="w-full max-w-64 flex flex-col justify-start items-center gap-2 overflow-y-auto"
+                style={{scrollbarColor: "white transparent"}}
             >
                 {
                     history.length === 0 ? (
-                        <p>
+                        <p
+                            className="text-lg text-center opacity-75"
+                        >
                             No recent data
                         </p>
                     ) : (
                         history.map(item => (
                             <StatCard
-                                title={item.city}
-                                key={item.city}
+                                key={item.city.name}
+                                onClick={()=>setLocation(item.city)}
                             >
-                                <div>
-                                    {item.forecast.temp},
-                                    {item.forecast.weather[0].main}
+                                <div
+                                    className="flex flex-col items-center justify-start text-lg"
+                                >
+                                    <div
+                                        className="w-full flex items-center justify-between"
+                                    >
+                                        <p>
+                                            {item.city.name}
+                                        </p>
+                                        <p>
+                                            {item.forecast.temp}°
+                                        </p>
+                                    </div>
+                                    <p
+                                        className="self-start text-md opacity-85"
+                                    >
+                                        {item.forecast.weather[0].main}
+                                    </p>
                                 </div>
                             </StatCard>
                         ))

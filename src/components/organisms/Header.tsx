@@ -4,6 +4,7 @@ import searchIcon from "@/assets/icons/search.svg"
 import crossIcon from "@/assets/icons/cross.svg"
 import {useState} from "react";
 import Search from "@/components/organisms/Search.tsx";
+import {addCityToHistory} from "@/core/utils/manageSessions.ts";
 
 function Header(
     {
@@ -53,6 +54,7 @@ function Header(
                     {openSearch && (
                         <Search
                             onSelect={(city: Location) => {
+                                addCityToHistory(location);
                                 setLocation(city);
                                 setOpenSearch(false)
                             }}

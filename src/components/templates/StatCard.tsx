@@ -4,34 +4,40 @@ function StatCard(
     {
         title,
         icon,
+        onClick,
         children
     }:{
-        title: string,
+        title?: string,
         icon?: string,
+        onClick?: () => void,
         children: ReactNode
     }
 ) {
     return(
         <div
-            className="w-full h-full p-5 bg-white-blured flex flex-col gap-4 rounded-4xl before:border-gradient before:border-gradient-gray"
+            className={`w-full h-full p-5 bg-white-blured flex flex-col gap-4 rounded-4xl ${onClick ? "cursor-pointer": ""} before:border-gradient before:border-gradient-gray`}
+            onClick={onClick}
         >
-            <div
-                className="flex items-center justify-start gap-2"
-            >
-                {icon && (
-                    <img
-                        src={icon}
-                        alt={title}
-                        className="w-6 object-contain"
-                    />
-                )}
-                <p
-                    className="text-xl"
+            {(title || icon) && (
+                <div
+                    className="flex items-center justify-start gap-2"
                 >
-                    {title}
-                </p>
-            </div>
-
+                    {icon && (
+                        <img
+                            src={icon}
+                            alt={title}
+                            className="w-6 object-contain"
+                        />
+                    )}
+                    {title && (
+                        <p
+                            className="text-xl"
+                        >
+                            {title}
+                        </p>
+                    )}
+                </div>
+            )}
             {children}
         </div>
     )

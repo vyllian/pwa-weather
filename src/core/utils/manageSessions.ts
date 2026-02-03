@@ -1,0 +1,33 @@
+import type {Location} from "@/core/types/Location.ts";
+
+const HISTORY_KEY = "search-history";
+
+export function addToSession(key: string, value: string){
+    sessionStorage.setItem(key, value);
+}
+
+export function getFromSession(key: string){
+    const value = sessionStorage.getItem(key);
+    return value? JSON.parse(value) : null;
+}
+
+export function removeFromSession(key: string){
+    sessionStorage.removeItem(key);
+}
+
+export function addCityToHistory(value: Location) {
+    const LIMIT = 5;
+    const history = getAllCityHistory();
+
+    const updated = [
+        ...history.filter(loc => loc.lat !== value.lat || loc.lon !== value.lon),
+        value
+    ].slice(-LIMIT);
+
+    sessionStorage.setItem(HISTORY_KEY, JSON.stringify(updated));
+}
+
+export function getAllCityHistory():Location[]{
+    const rawData = sessionStorage.getItem(HISTORY_KEY);
+    return rawData ? JSON.parse(rawData) : []
+}
