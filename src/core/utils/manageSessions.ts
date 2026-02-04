@@ -6,9 +6,15 @@ export function addToSession(key: string, value: string){
     sessionStorage.setItem(key, value);
 }
 
-export function getFromSession(key: string){
-    const value = sessionStorage.getItem(key);
-    return value? JSON.parse(value) : null;
+export function getFromSession<T>(key: string): T | null{
+    try {
+        const value = sessionStorage.getItem(key);
+        if (!value || value==="undefined") return null;
+        return JSON.parse(value);
+    }catch (error){
+        console.error(`Error parsing session key "${key}":`, error);
+        return null;
+    }
 }
 
 export function removeFromSession(key: string){

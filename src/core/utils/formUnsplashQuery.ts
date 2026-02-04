@@ -20,5 +20,5 @@ export function getSearchQuery (weather: WeatherForecast){
     const isNight = condition.icon.endsWith('n');
 
     const base = weatherImageMap[id] || weatherImageMap[group] || "nature landscape";
-    return `${base} ${isNight ? 'night' : 'day'}`;
+    return `${base} ${isNight ? "night" : "day"}`;
 }
