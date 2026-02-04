@@ -14,11 +14,11 @@ function Precipitation(
             className="h-full flex flex-col justify-between"
         >
             <p
-                className="text-6xl text-center font-bold"
+                className="text-4xl md:text-6xl text-center font-bold"
             >
                 {current}
                 <span
-                    className="text-3xl"
+                    className="text-2xl md:text-3xl"
                 >
                     %
                 </span>

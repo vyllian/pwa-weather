@@ -37,7 +37,7 @@ function History(
 
     return (
         <div
-            className="w-full h-full flex flex-col gap-2 justify-start items-end"
+            className="w-full h-full flex flex-col gap-2 justify-start items-center md:items-end"
         >
             <p
                 className={`self-center text-xl opacity-${history.length===0? "80" : "90"}`}

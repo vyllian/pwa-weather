@@ -25,17 +25,16 @@ function App() {
             </div>
         );
     }
-    console.log(weather);
     return (
         <section
-            className={`w-full h-[100vh] bg-cover p-5 grid grid-cols-12 grid-rows-12 gap-4 transition-opacity duration-1000 ${isPending ? 'opacity-90' : 'opacity-100'}`}
+            className={`w-full md:h-[100vh] bg-cover p-5 grid grid-cols-1  md:grid-cols-12 md:grid-rows-12 gap-4 transition-opacity duration-1000 ${isPending ? 'opacity-90' : 'opacity-100'}`}
             style={{
                 backgroundImage: img ? `url(${img.urls.full})` : "none",
                 backgroundColor: "pink"
             }}
         >
             <div
-                className="col-start-1 col-end-13 row-start-1 row-end-3"
+                className="md:col-start-1 md:col-end-13 md:row-start-1 md:row-end-3"
             >
                 <Header
                     location={location}
@@ -44,12 +43,12 @@ function App() {
                 />
             </div>
             <div
-                className="col-start-4 col-end-10 row-start-3 row-end-8"
+                className="md:col-start-4 md:col-end-10 md:row-start-3 md:row-end-8"
             >
                 <MainDisplay current={weather.current}/>
             </div>
             <aside
-                className="col-start-1 col-end-4 row-start-3 row-end-7"
+                className="md:col-start-1 md:col-end-4 md:row-start-3 md:row-end-7"
             >
                 <StatCard
                     title="Precipitation"
@@ -63,7 +62,7 @@ function App() {
                 </StatCard>
             </aside>
             <aside
-                className="col-start-1 col-end-4 row-start-7 row-end-13"
+                className="md:col-start-1 md:col-end-4 md:row-start-7 md:row-end-13"
             >
                 <StatCard
                     title="Wind"
@@ -74,7 +73,7 @@ function App() {
                     >
                         <WindDisplay degree={weather.current.wind_deg}/>
                         <p
-                            className="text-center text-3xl font-bold"
+                            className="text-center text-2xl font-bold"
                         >
                             Speed: {weather.current.wind_speed} m/s
                         </p>
@@ -92,7 +91,7 @@ function App() {
                 </StatCard>
             </aside>
             <div
-                className="col-start-4 col-end-13 row-start-8 row-end-13"
+                className="md:col-start-4 md:col-end-13 md:row-start-8 md:row-end-13"
             >
                 <StatCard
                     title="Temperature"
@@ -102,7 +101,7 @@ function App() {
                 </StatCard>
             </div>
             <aside
-                className="col-start-10 col-end-13 row-start-3 row-end-8"
+                className="md:col-start-10 md:col-end-13 md:row-start-3 md:row-end-8"
             >
                 <History
                     cities={getAllCityHistory()}

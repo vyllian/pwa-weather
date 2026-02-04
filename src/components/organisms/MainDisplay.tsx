@@ -20,12 +20,12 @@ function MainDisplay(
                 </Badge>
             </div>
             <div
-                className="text-8xl  font-bold"
+                className="text-6xl md:text-8xl font-bold"
             >
                 {Math.round(current.temp)}°
             </div>
             <div
-                className="text-3xl text-center"
+                className="text-xl md:text-3xl text-center"
             >
                 <p>
                     {current.weather[0].main}

@@ -31,7 +31,7 @@ function Header(
     return (
         <>
             <header
-                className="w-full h-full gap-y-0 flex justify-between items-center"
+                className="w-full h-full gap-y-0 flex justify-center items-center flex-wrap md:justify-between"
             >
                 <h1
                     className="text-3xl font-bold italic"
@@ -39,7 +39,7 @@ function Header(
                     MyWeatherApp
                 </h1>
                 <p
-                    className="relative self-end text-2xl pl-8 before:bg-[url(/icons/location-pin.svg)] before:size-7 before:absolute before:left-0 before:top-0 before:bg-contain"
+                    className="relative self-end text-xl md:text-2xl text-center pl-8 before:bg-[url(/icons/location-pin.svg)] before:size-7 before:absolute before:left-0 before:top-0 before:bg-contain"
                 >
                     {`${location.name}, ${location.state}, ${location.country} `}
                     <span
