@@ -10,7 +10,12 @@ export function getFromSession<T>(key: string): T | null{
     try {
         const value = sessionStorage.getItem(key);
         if (!value || value==="undefined") return null;
-        return JSON.parse(value);
+
+        if (key === "last-updated-at") {
+            return new Date(value) as T;
+        }
+
+        return JSON.parse(value) as T;
     }catch (error){
         console.error(`Error parsing session key "${key}":`, error);
         return null;

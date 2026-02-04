@@ -36,7 +36,7 @@ function Header(
                 <h1
                     className="text-3xl font-bold italic"
                 >
-                    MyWeatherApp
+                    SkyCast
                 </h1>
                 <p
                     className="relative self-end text-xl md:text-2xl text-center pl-8 before:bg-[url(/icons/location-pin.svg)] before:size-7 before:absolute before:left-0 before:top-0 before:bg-contain"
