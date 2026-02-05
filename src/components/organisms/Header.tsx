@@ -65,10 +65,6 @@ function Header(
                     }}>
                         <img src={openSearch ? crossIcon : searchIcon} alt="Search for city" width={24} height={24}/>
                     </Button>
-                    <Button variant="primary" onClick={() => {
-                    }}>
-                        Download App
-                    </Button>
                 </div>
             </header>
         </>

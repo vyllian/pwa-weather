@@ -27,7 +27,8 @@ function Search(
         search();
     }, [debouncedQuery]);
 
-    async function goToCurrentLocation(pos:GeolocationPosition){
+    async function goToCurrentLocation(pos:GeolocationPosition | null){
+        if (!pos) return;
         const { latitude: lat, longitude: lon } = pos.coords;
         const cities = await fetchCity({mode:"reverse", lat, lon});
         onSelect(cities[0]);
